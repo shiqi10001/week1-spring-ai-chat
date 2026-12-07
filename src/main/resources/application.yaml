@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: week1-chat
+  ai:
+    openai:
+      api-key: ${DEEPSEEK_API_KEY}
+      # Spring AI 2.1 把这个地址原样交给 OpenAI Java SDK，SDK 再请求 {base-url}/chat/completions。
+      # DeepSeek 官方给 OpenAI SDK 的 base_url 就是这个值（不要再加 /v1，也不要写 /chat/completions）：
+      # https://api-docs.deepseek.com/
+      base-url: https://api.deepseek.com
+      chat:
+        # Spring AI 2.1 文档里的旧示例仍写 deepseek-chat / deepseek-reasoner。
+        # DeepSeek 已于 2026-07-24 停用这两个名字：
+        # https://api-docs.deepseek.com/news/news260424
+        # 当前 Chat Completions 只接受 deepseek-flash 与 deepseek-v4-pro：
+        # https://api-docs.deepseek.com/api/create-chat-completion
+        model: deepseek-flash
+        # 调高更随机，调低更稳定。改完重启再问同一个问题，对比回答和 completionTokens。
+        temperature: 0.7
+
+app:
+  chat:
+    system-prompt: 你是一位耐心的 Java 与 AI 应用入门助教。用简体中文回答，先给结论，再给一句原因。
+
+# 切换云厂商只改配置，不改 Java：
+#   百炼  SPRING_PROFILES_ACTIVE=bailian   并设置 DASHSCOPE_API_KEY
+#   智谱  SPRING_PROFILES_ACTIVE=zhipu     并设置 ZAI_API_KEY
+# 本地 Ollama 要更换 starter，见 README。

@@ -1,0 +1,19 @@
+# 激活：SPRING_PROFILES_ACTIVE=zhipu
+# 密钥：export ZAI_API_KEY=你的智谱 API Key（不要写进这个文件）
+#
+# OpenAI 兼容说明（含 base_url 与示例模型名）：
+# https://docs.bigmodel.cn/cn/guide/develop/openai/introduction
+# 通用 API 端点：
+# https://docs.bigmodel.cn/cn/api/introduction
+#
+# 智谱的 OpenAI 兼容地址已经包含 /api/paas/v4，不是 /v1。
+# Spring AI 2.1 会在它后面请求 /chat/completions，与文档中的
+# https://open.bigmodel.cn/api/paas/v4/chat/completions 一致。
+spring:
+  ai:
+    openai:
+      api-key: ${ZAI_API_KEY}
+      base-url: https://open.bigmodel.cn/api/paas/v4
+      chat:
+        # 兼容文档里的示例模型。上线前以开放平台当前模型名为准。
+        model: glm-5.4

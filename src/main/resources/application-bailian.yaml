@@ -1,0 +1,22 @@
+# 激活：SPRING_PROFILES_ACTIVE=bailian
+# 密钥：export DASHSCOPE_API_KEY=你的百炼 API Key（不要写进这个文件）
+#
+# 官方 OpenAI 兼容说明（各地域 BASE_URL、业务空间域名）：
+# https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope
+# 获取 API Key：
+# https://help.aliyun.com/zh/model-studio/get-api-key
+#
+# 推荐把 base-url 换成你自己的业务空间地址，例如北京：
+# https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+# {WorkspaceId} 在百炼控制台的业务空间详情里。Key 必须和地域一致。
+# 文档写明原 dashscope 域名仍可使用。下面用的是华北共享域名的 OpenAI SDK 形式，
+# 末尾保留 /compatible-mode/v1，不要再拼接 /chat/completions。
+spring:
+  ai:
+    openai:
+      api-key: ${DASHSCOPE_API_KEY}
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      chat:
+        # 模型名来自上述兼容文档中的示例。完整列表：
+        # https://help.aliyun.com/zh/model-studio/getting-started/models
+        model: qwen4-max
